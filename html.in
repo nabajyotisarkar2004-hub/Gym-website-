@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Life Fitness - Best Gym in Guwahati</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #ff6b35;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --accent: #16213e;
+        }
+
+        body {
+            background-color: var(--light);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--dark);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: var(--primary);
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding-top: 60px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: transform 0.3s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            background: #e55a2b;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--dark);
+        }
+
+        /* Overview/About Section */
+        .overview {
+            background: white;
+        }
+
+        .overview-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .overview-text h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-box {
+            padding: 2rem;
+            background: var(--light);
+            border-radius: 10px;
+        }
+
+        .stat-box h2 {
+            color: var(--primary);
+            font-size: 2.5rem;
+        }
+
+        /* Services Section */
+        .services {
+            background: var(--light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        /* Reviews Section */
+        .reviews {
+            background: var(--accent);
+            color: white;
+        }
+
+        .reviews .section-title {
+            color: white;
+        }
+
+        .rating-badge {
+            background: var(--primary);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .rating-badge h2 {
+            font-size: 3rem;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        .review-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .review-stats span {
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem;
+            border-radius: 5px;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            height: 200px;
+            background: linear-gradient(45deg, var(--primary), var(--dark));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--dark);
+            color: white;
+        }
+
+        .contact .section-title {
+            color: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            padding: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item span {
+            font-size: 1.5rem;
+        }
+
+        .map-container {
+            height: 300px;
+            background: #333;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Footer */
+        footer {
+            background: #0f0f1a;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .overview-content,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">🏋️ PRO LIFE FITNESS</a>
+        <ul class="nav-links">
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#photos">Photos</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>PRO LIFE FITNESS</h1>
+            <p>Your Premier Fitness Destination in Guwahati</p>
+            <p>Spacious • Well-Equipped • Professional</p>
+            <br>
+            <a href="#contact" class="btn">Join Now</a>
+        </div>
+    </section>
+
+    <!-- Overview Section -->
+    <section id="overview" class="overview">
+        <h2 class="section-title">About Our Gym</h2>
+        <div class="overview-content">
+            <div class="overview-text">
+                <h3>Welcome to Pro Life Fitness</h3>
+                <p>Located in the heart of Guwahati at Jalukbari, Pro Life Fitness is a spacious and well-equipped gym dedicated to helping you achieve your fitness goals. Our facility features a wide variety of modern machines ensuring minimal wait times, and our friendly, professional staff provides excellent guidance and support.</p>
+                <br>
+                <p>Experience a positive and motivating environment that makes working out comfortable and enjoyable. Whether you're a beginner or advanced, we have everything you need to transform your fitness journey.</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <h2>5.0</h2>
+                    <p>⭐ Rating</p>
+                </div>
+                <div class="stat-box">
+                    <h2>100+</h2>
+                    <p>Reviews</p>
+                </div>
+                <div class="stat-box">
+                    <h2>24/7</h2>
+                    <p>Support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <h2 class="section-title">Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🏋️</div>
+                <h3>Weight Training</h3>
+                <p>Wide variety of machines and free weights for comprehensive strength training</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">💪</div>
+                <h3>Personal Training</h3>
+                <p>One-on-one guidance from certified trainers to achieve your specific goals</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🧘</div>
+                <h3>Fitness Consultation</h3>
+                <p>Expert advice on workout plans, nutrition, and lifestyle changes</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🚴</div>
+                <h3>Cardio Zone</h3>
+                <p>State-of-the-art cardio equipment for endurance building</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🎯</div>
+                <h3>Goal-Oriented Training</h3>
+                <p>Customized programs designed to help you reach your fitness milestones</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">👥</div>
+                <h3>Group Classes</h3>
+                <p>Energizing group workout sessions for motivation and community</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="reviews">
+        <h2 class="section-title">What Our Members Say</h2>
+        
+        <div class="rating-badge">
+            <h2>⭐⭐⭐⭐⭐ 5.0</h2>
+            <p>Based on 100+ Reviews</p>
+        </div>
+
+        <div class="reviews-grid">
+            <div class="review-card">
+                <h3>"Excellent Facility"</h3>
+                <p>"This gym is spacious and well-equipped with a wide variety of machines, ensuring minimal waiting times."</p>
+            </div>
+            <div class="review-card">
+                <h3>"Professional Staff"</h3>
+                <p>"The staff is friendly and professional, providing excellent guidance and support."</p>
+            </div>
+            <div class="review-card">
+                <h3>"Great Environment"</h3>
+                <p>"Positive and motivating environment, making it a comfortable place to work out."</p>
+            </div>
+        </div>
+
+        <br><br>
+        
+        <h3 style="text-align: center; margin-bottom: 1rem;">Rating Breakdown</h3>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-stats">
+                    <span>⭐ Machines: 5/5</span>
+                    <span>⭐ Goals: 5/5</span>
+                    <span>⭐ Behaviour: 4/5</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photos Section -->
+    <section id="photos" class="gallery">
+        <h2 class="section-title">Gallery</h2>
+        <p style="text-align: center; margin-bottom: 2rem;">Visit our gym to see our spacious facility and wide range of equipment</p>
+        <div class="gallery-grid">
+            <div class="gallery-item">🏋️</div>
+            <div class="gallery-item">💪</div>
+            <div class="gallery-item">🏃</div>
+            <div class="gallery-item">🧘</div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2 class="section-title">Contact Us</h2>
+        
+        <div class="contact-grid">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span>📍</span>
+                    <div>
+                        <h3>Address</h3>
+                        <p>3rd Floor, Pro Life Fitness Gym<br>
+                        Main Market, Sundarbari<br>
+                        Jalukbari, Guwahati<br>
+                        Assam 781014</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <span>📞</span>
+                    <div>
+                        <h3>Phone</h3>
+                        <p>091018 02523</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <span>🕐</span>
+                    <div>
+                        <h3>Opening Hours</h3>
+                        <p>Opens: 6:00 AM (Tuesday)<br>
+                        Closed today</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <span>💬</span>
+                    <div>
+                        <h3>Message</h3>
+                        <p>Text message Available</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="map-container">
+                <div style="text-align: center; padding: 2rem;">
+                    <p style="font-size: 3rem; margin-bottom: 1rem;">🗺️</p>
+                    <p>📍 Jalukbari, Guwahati</p>
+                    <br>
+                    <a href="https://maps.app.goo.gl/8ww8CxdY3zPUML3v6?g_st=aw" target="_blank" class="btn">Open in Maps</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>🏋️ PRO LIFE FITNESS | Best Gym in Guwahati</p>
+        <p>© 2024 Pro Life Fitness. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Simple animation on scroll
+        window.addEventListener('scroll', function() {
+            const cards = document.querySelectorAll('.service-card,
